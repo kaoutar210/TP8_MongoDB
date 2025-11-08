@@ -1,0 +1,28 @@
+# 1. Créer 3 utilisateurs de la base de données avec des mots de passe 
+    a- Administrateur ayant le rôle dbAdmin 
+db.createUser({
+    user: "Administrateur",
+    pwd: "admin123",
+    roles: [{role: "dbAdmin", db: "ecommerceDB"}]
+})   
+    b- Utilisateur ayant le rôle userAdmin
+db.createUser({
+  user: "utilisateur",
+  pwd: "user123",
+  roles: [{role: "userAdmin", db: "ecommerceDB"}]
+})
+    c- Visiteur ayant le rôle read 
+db.createUser({
+  user: "visiteur",
+  pwd: "visit123",
+  roles: [{role: "read", db: "ecommerceDB"}]
+})
+# 2. Donner la syntaxe de connexion en tant que visiteur
+
+mongosh -u "visiteur" -p "visit123" --authentificationDataBase "ecommerceDB" 
+
+# 3.Supprimer les utilisateurs crées
+
+db.dropUser("Administrateur")
+db.dropUser("utilisateur")
+db.dropUser("visiteur")
